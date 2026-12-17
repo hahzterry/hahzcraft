@@ -1,0 +1,63 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "group": {
+      "root": "benchmarks/group",
+      "runtime": "rust"
+    },
+    "orchestrator": {
+      "root": "benchmarks/orchestrator",
+      "runtime": "rust"
+    },
+    "terrain": {
+      "root": "benchmarks/terrain",
+      "runtime": "rust"
+    },
+    "egui": {
+      "root": "clients/desktop/egui",
+      "runtime": "rust"
+    },
+    "gpui": {
+      "root": "clients/desktop/gpui",
+      "runtime": "rust"
+    },
+    "iced": {
+      "root": "clients/desktop/iced",
+      "runtime": "rust"
+    },
+    "no-ui": {
+      "root": "clients/desktop/no-ui",
+      "runtime": "rust"
+    },
+    "raw-wgpu": {
+      "root": "clients/desktop/raw-wgpu",
+      "runtime": "rust"
+    },
+    "slint": {
+      "root": "clients/desktop/slint",
+      "runtime": "rust"
+    },
+    "web": {
+      "root": "clients/web",
+      "framework": "astro"
+    },
+    "server": {
+      "root": "server",
+      "runtime": "rust"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}
